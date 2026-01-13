@@ -1,0 +1,1488 @@
+<!DOCTYPE html>
+<html lang="en" class=""><head><script>window.livecodes = window.livecodes || {};</script><title>Untitled Project</title><meta name="title" content="Untitled Project"><meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0"><style id="__livecodes_styles__"></style><script src="https://cdn.jsdelivr.net/npm/es-module-shims@1.10.0/dist/es-module-shims.js" async=""></script><script type="importmap">{
+  "imports": {}
+}</script></head><body>
+
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Al Wahda Mates - Darul Huda Islamic University</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* --- CSS Variables & Reset --- */
+        :root {
+            /* University Theme Colors */
+            --primary-color: #00695c; /* Deep Teal */
+            --secondary-color: #004d40; /* Darker Teal */
+            --accent-color: #ffca28; /* Academic Gold */
+            --light-bg: #f5f7fa;
+            --card-bg: #ffffff;
+            --section-bg: #e0f2f1;
+            --text-primary: #2c3e50;
+            --text-secondary: #546e7a;
+            --danger-color: #d32f2f;
+            --success-color: #388e3c;
+            --warning-color: #ffa000;
+           
+            /* UI Elements */
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1), 0 2px 4px -1px rgba(0, 0, 0, 0.06);
+            --shadow-hover: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+            --radius: 8px;
+            --transition: all 0.3s ease;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+       
+        body {
+            font-family: 'Segoe UI', 'Roboto', 'Helvetica Neue', Arial, sans-serif;
+            background-color: var(--light-bg);
+            color: var(--text-primary);
+            line-height: 1.6;
+            overflow-x: hidden;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+        }
+
+        /* --- Header & Navigation --- */
+        header {
+            background: linear-gradient(135deg, var(--secondary-color), var(--primary-color));
+            color: white;
+            padding: 1rem 0;
+            box-shadow: var(--shadow);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+            color: white;
+        }
+
+        .logo img {
+            height: 45px;
+            width: 45px;
+            border-radius: 50%;
+            border: 2px solid var(--accent-color);
+            object-fit: cover;
+        }
+
+        .logo h1 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .logo span { color: var(--accent-color); }
+
+        nav {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+
+        nav a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            padding: 8px 16px;
+            border-radius: var(--radius);
+            transition: var(--transition);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        nav a:hover, nav a.active {
+            background-color: rgba(255, 255, 255, 0.2);
+            color: var(--accent-color);
+        }
+
+        .user-actions {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        /* --- Buttons --- */
+        .btn {
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-weight: 600;
+            text-decoration: none;
+            cursor: pointer;
+            transition: var(--transition);
+            border: none;
+            font-size: 0.9rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary { background-color: var(--accent-color); color: var(--secondary-color); }
+        .btn-primary:hover { background-color: #ffb300; transform: translateY(-2px); }
+       
+        .btn-outline { border: 2px solid white; color: white; background: transparent; }
+        .btn-outline:hover { background-color: white; color: var(--primary-color); }
+
+        .btn-success { background-color: var(--success-color); color: white; }
+        .btn-success:hover { background-color: #2e7d32; }
+
+        .btn-danger { background-color: var(--danger-color); color: white; }
+        .btn-danger:hover { background-color: #c62828; }
+
+        .btn-sm { padding: 6px 12px; font-size: 0.8rem; }
+
+        /* --- Main Layout & Sections --- */
+        main {
+            flex: 1;
+            max-width: 1200px;
+            width: 100%;
+            margin: 30px auto;
+            padding: 0 20px;
+        }
+
+        .section {
+            display: none;
+            background-color: var(--card-bg);
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            padding: 30px;
+            animation: fadeIn 0.4s ease-out;
+            margin-bottom: 20px;
+        }
+
+        .section.active { display: block; }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid var(--section-bg);
+            padding-bottom: 15px;
+        }
+
+        .section-header h2 {
+            color: var(--primary-color);
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        /* --- Home Section --- */
+        .hero {
+            background: linear-gradient(rgba(0, 77, 64, 0.85), rgba(0, 77, 64, 0.7)), url("") center/cover no-repeat;
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            border-radius: var(--radius);
+            margin-bottom: 40px;
+        }
+
+        .hero h2 { font-size: 2.5rem; margin-bottom: 15px; }
+        .hero p { font-size: 1.1rem; max-width: 600px; margin: 0 auto 25px; opacity: 0.9; }
+
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+        }
+
+        .feature-card {
+            background: white;
+            padding: 25px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            text-align: center;
+            transition: var(--transition);
+            border-top: 4px solid var(--primary-color);
+        }
+
+        .feature-card:hover { transform: translateY(-5px); box-shadow: var(--shadow-hover); }
+        .feature-icon { font-size: 2.5rem; color: var(--primary-color); margin-bottom: 15px; }
+
+        /* --- Gallery (With Delete) --- */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            position: relative;
+            height: 200px;
+            border-radius: var(--radius);
+            overflow: hidden;
+            cursor: pointer;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.5s ease;
+        }
+
+        .gallery-item:hover img { transform: scale(1.1); }
+        .gallery-overlay {
+            position: absolute;
+            inset: 0;
+            background: rgba(0,0,0,0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: var(--transition);
+        }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+        .gallery-overlay i { color: white; font-size: 1.5rem; }
+
+        /* Gallery Delete Button */
+        .gallery-delete-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255, 255, 255, 0.8);
+            color: var(--danger-color);
+            border-radius: 4px;
+            padding: 5px;
+            cursor: pointer;
+            z-index: 10;
+            transition: var(--transition);
+            display: none; /* Hidden by default */
+        }
+        .gallery-delete-btn:hover {
+            background: var(--danger-color);
+            color: white;
+        }
+
+        /* --- Reports Table (With Delete Column) --- */
+        .filter-bar {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: white;
+            border: 1px solid #ddd;
+            padding: 8px 16px;
+            border-radius: 20px;
+            cursor: pointer;
+            transition: var(--transition);
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--primary-color);
+            color: white;
+            border-color: var(--primary-color);
+        }
+
+        .report-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: white;
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow);
+            margin-top: 10px;
+        }
+
+        .report-table th, .report-table td {
+            padding: 12px 15px;
+            text-align: left;
+            border-bottom: 1px solid #eee;
+        }
+
+        .report-table th {
+            background-color: var(--primary-color);
+            color: white;
+            font-weight: 600;
+        }
+        .report-table tr:hover { background-color: #f9f9f9; }
+
+        /* --- Results Cards (With Delete) --- */
+        .results-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .result-card {
+            background: white;
+            border-radius: var(--radius);
+            padding: 20px;
+            box-shadow: var(--shadow);
+            border-left: 5px solid var(--accent-color);
+        }
+       
+        .result-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+            border-bottom: 1px solid #eee;
+            padding-bottom: 10px;
+        }
+
+        .winner-list { margin-top: 15px; background: #fafafa; padding: 10px; border-radius: 4px; }
+        .winner-item { display: flex; justify-content: space-between; padding: 5px 0; border-bottom: 1px dashed #ddd; }
+        .winner-item:last-child { border-bottom: none; }
+        .rank-badge { font-weight: bold; color: var(--primary-color); width: 25px; }
+
+        /* --- SIMPLE MEMBERS LIST --- */
+        .members-controls {
+            display: flex;
+            justify-content: flex-end;
+            align-items: center;
+            margin-bottom: 25px;
+            flex-wrap: wrap;
+            gap: 15px;
+            background: #fff;
+            padding: 15px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .search-box {
+            position: relative;
+            width: 100%;
+            max-width: 300px;
+        }
+
+        .search-box input {
+            width: 100%;
+            padding: 10px 15px 10px 40px;
+            border: 1px solid #ddd;
+            border-radius: 20px;
+            outline: none;
+        }
+       
+        .search-box i {
+            position: absolute;
+            left: 15px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #999;
+        }
+
+        /* Normal List Layout for Members */
+        .members-list {
+            display: block;
+            list-style: none;
+            background: white;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+            overflow: hidden;
+        }
+
+        .member-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 15px 20px;
+            border-bottom: 1px solid #eee;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .member-row:last-child { border-bottom: none; }
+       
+        .member-row:hover {
+            background-color: #f0f7f6;
+            padding-left: 25px;
+        }
+
+        .member-sirno {
+            font-weight: 700;
+            color: var(--primary-color);
+            width: 80px;
+        }
+
+        .member-name-text {
+            color: var(--text-primary);
+            flex-grow: 1;
+        }
+
+        /* --- Profile Section --- */
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 30px;
+        }
+
+        .profile-sidebar {
+            text-align: center;
+            background: var(--section-bg);
+            padding: 30px;
+            border-radius: var(--radius);
+        }
+
+        .profile-avatar-lg {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid white;
+            box-shadow: var(--shadow);
+            margin-bottom: 20px;
+            object-fit: cover;
+        }
+
+        .info-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .info-label { font-weight: 600; color: var(--text-secondary); display: flex; align-items: center; gap: 8px; }
+        .info-val { color: var(--text-primary); }
+
+        /* --- Modals --- */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 2000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.open { display: flex; }
+
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: var(--radius);
+            width: 100%;
+            max-width: 500px;
+            position: relative;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+
+        .close-modal {
+            background: none; border: none; font-size: 1.5rem; cursor: pointer; color: #999;
+        }
+        .close-modal:hover { color: var(--danger-color); }
+
+        .form-group { margin-bottom: 15px; }
+        .form-group label { display: block; margin-bottom: 5px; font-weight: 500; color: var(--text-primary); }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 10px; border: 1px solid #ccc; border-radius: 4px; outline: none;
+        }
+        .form-group input:focus { border-color: var(--primary-color); }
+
+        .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
+
+        /* --- Toast Notification --- */
+        .toast-container {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            z-index: 3000;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .toast {
+            min-width: 250px;
+            padding: 15px 20px;
+            background: white;
+            border-left: 5px solid var(--primary-color);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            animation: slideInRight 0.3s forwards;
+        }
+
+        .toast.success { border-left-color: var(--success-color); }
+        .toast.error { border-left-color: var(--danger-color); }
+        .toast.warning { border-left-color: var(--warning-color); }
+
+        @keyframes slideInRight {
+            from { transform: translateX(100%); opacity: 0; }
+            to { transform: translateX(0); opacity: 1; }
+        }
+
+        /* --- Footer --- */
+        footer {
+            background-color: var(--secondary-color);
+            color: white;
+            padding: 40px 0 20px;
+            margin-top: auto;
+        }
+
+        .footer-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+        }
+
+        .footer h3 { color: var(--accent-color); margin-bottom: 15px; }
+        .footer-links li { list-style: none; margin-bottom: 10px; }
+        .footer-links a { color: #ddd; text-decoration: none; transition: 0.3s; }
+        .footer-links a:hover { color: var(--accent-color); padding-left: 5px; }
+       
+        .copyright {
+            text-align: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 1px solid rgba(255,255,255,0.1);
+            font-size: 0.9rem;
+            color: #b0bec5;
+        }
+
+        /* --- Responsive --- */
+        @media (max-width: 768px) {
+            .header-container { flex-direction: column; gap: 15px; text-align: center; }
+            nav { justify-content: center; gap: 5px; }
+            .profile-layout { grid-template-columns: 1fr; }
+            .members-controls { flex-direction: column; align-items: stretch; }
+            .search-box { max-width: 100%; }
+            .filter-btn { font-size: 0.8rem; padding: 6px 12px; }
+            .member-row { padding: 12px; }
+        }
+    </style>
+
+
+
+    <!-- Header -->
+    <header>
+        <div class="header-container">
+            <a href="#" class="logo" onclick="showSection('home')">
+                <img src="https://i.ibb.co/hJFTvGv5/AL.jpg" alt="Logo">
+                <h1>Al Wahda <span>Mates</span></h1>
+            </a>
+            <nav>
+                <a href="#" onclick="showSection('home')" class="active">Home</a>
+                <a href="#" onclick="showSection('about')">About</a>
+                <a href="#" onclick="showSection('gallery')">Gallery</a>
+                <a href="#" onclick="showSection('reports')">Reports</a>
+                <a href="#" onclick="showSection('awards')">Results</a>
+                <a href="#" onclick="showSection('members')">Members</a>
+                <a href="#" onclick="showSection('contact')">Contact</a>
+            </nav>
+            <div class="user-actions">
+                <button id="loginBtn" class="btn btn-outline" onclick="openLoginModal()">Login</button>
+                <button id="logoutBtn" class="btn btn-danger" onclick="logout()" style="display: none;">Logout</button>
+                <button id="adminDashBtn" class="btn btn-primary" onclick="showSection('admin')" style="display: none;">Dashboard</button>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- Home Section -->
+        <section id="home" class="section active">
+            <div class="hero">
+                <h2>Welcome to Al Wahda Mates</h2>
+                <p>Empowering next generation with Islamic values and academic excellence at Darul Huda Islamic University.</p>
+                <button class="btn btn-primary" onclick="showSection('reports')">View Programs</button>
+            </div>
+           
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-quran"></i></div>
+                    <h3>Islamic Studies</h3>
+                    <p>Deep rooted knowledge in Quran, Hadith, and Fiqh.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-user-graduate"></i></div>
+                    <h3>Academic Excellence</h3>
+                    <p>Integration of modern secular education with spiritual growth.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fas fa-hands-helping"></i></div>
+                    <h3>Community Service</h3>
+                    <p>Dedicated to serving community through various outreach programs.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- About Section -->
+        <section id="about" class="section">
+            <div class="section-header">
+                <h2>About Us</h2>
+                <p>The Al Wahda Mates Batch Union</p>
+            </div>
+            <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 30px; align-items: center;">
+                <div>
+                    <p style="margin-bottom: 15px;">The Al Wahda Mates Batch Union is a vibrant student organization representing camaraderie and intellectual pursuit of students at Darul Huda Islamic University. We strive to create an environment that fosters both spiritual and academic growth.</p>
+                    <p style="margin-bottom: 15px;"><strong>Mission:</strong> To produce morally upright and academically sound individuals capable of leading community.</p>
+                    <ul style="padding-left: 20px; line-height: 2;">
+                        <li>Regular academic seminars</li>
+                        <li>Inter-batch arts festivals</li>
+                        <li>Library and reading initiatives</li>
+                        <li>Community outreach programs</li>
+                    </ul>
+                </div>
+                <div>
+                    <img src="" alt="About Us" style="width: 100%; border-radius: 8px; box-shadow: var(--shadow);">
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section (With Delete) -->
+        <section id="gallery" class="section">
+            <div class="section-header">
+                <h2>Gallery</h2>
+                <p>Moments from our journey</p>
+            </div>
+
+            <div class="gallery-grid" id="galleryGrid">
+                <!-- Gallery items generated via JS -->
+            </div>
+
+            <div style="margin-top: 20px; text-align: right;">
+                <button class="btn btn-success" onclick="openGalleryModal()" id="addGalleryBtn" style="display:none;"><i class="fas fa-plus"></i> Add Photo</button>
+            </div>
+        </section>
+
+        <!-- Reports Section (With Delete) -->
+        <section id="reports" class="section">
+            <div class="section-header">
+                <h2>Program Reports</h2>
+                <p>Wise-wise program details</p>
+            </div>
+           
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterReports('all')">All Wings</button>
+                <button class="filter-btn" onclick="filterReports('english')">English</button>
+                <button class="filter-btn" onclick="filterReports('arabic')">Arabic</button>
+                <button class="filter-btn" onclick="filterReports('acadamic')">Academic</button>
+                <button class="filter-btn" onclick="filterReports('library')">Library</button>
+            </div>
+
+            <div id="reportsTableContainer">
+                <!-- Table generated via JS -->
+            </div>
+           
+            <div style="margin-top: 20px; text-align: right;">
+                <button class="btn btn-success" onclick="openAddReportModal()" id="addReportBtn" style="display:none;"><i class="fas fa-plus"></i> Add Report</button>
+            </div>
+        </section>
+
+        <!-- Awards/Results Section (With Delete) -->
+        <section id="awards" class="section">
+            <div class="section-header">
+                <h2>Results &amp; Awards</h2>
+                <p>Celebrating excellence</p>
+            </div>
+
+            <div class="filter-bar">
+                <button class="filter-btn active" onclick="filterResults('all')">All</button>
+                <button class="filter-btn" onclick="filterResults('english')">English</button>
+                <button class="filter-btn" onclick="filterResults('arabic')">Arabic</button>
+                <button class="filter-btn" onclick="filterResults('acadamic')">Academic</button>
+            </div>
+
+            <div class="results-container" id="resultsContainer">
+                <!-- Cards generated via JS -->
+            </div>
+
+            <div style="margin-top: 20px; text-align: right;">
+                <button class="btn btn-success" onclick="openAddResultModal()" id="addResultBtn" style="display:none;"><i class="fas fa-trophy"></i> Add Result</button>
+            </div>
+        </section>
+
+        <!-- Members Section -->
+        <section id="members" class="section">
+            <div class="section-header">
+                <h2>All Members</h2>
+                <p>Class Directory</p>
+            </div>
+
+            <div class="members-controls">
+                <div class="search-box">
+                    <i class="fas fa-search"></i>
+                    <input type="text" id="memberSearch" placeholder="Search name or ID..." onkeyup="searchMembers()">
+                </div>
+            </div>
+
+            <div class="members-list" id="membersGrid">
+                <!-- Simple list generated via JS -->
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section">
+            <div class="section-header">
+                <h2>Contact Us</h2>
+                <p>We are here to help</p>
+            </div>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 30px;">
+                <div style="background: var(--section-bg); padding: 25px; border-radius: var(--radius);">
+                    <h3 style="color: var(--primary-color); margin-bottom: 20px;"><i class="fas fa-map-marker-alt"></i> Address</h3>
+                    <p>Darul Huda Islamic University<br>Chemmad, Peruvallur<br>Malappuram, Kerala<br>Pin: 676306</p>
+                </div>
+                <div style="background: var(--section-bg); padding: 25px; border-radius: var(--radius);">
+                    <h3 style="color: var(--primary-color); margin-bottom: 20px;"><i class="fas fa-phone"></i> Phone</h3>
+                    <p>Office: +91-483-274-2345<br>Student Affairs: +91-483-274-2346<br>Library: +91-483-274-2350</p>
+                </div>
+                <div style="background: var(--section-bg); padding: 25px; border-radius: var(--radius);">
+                    <h3 style="color: var(--primary-color); margin-bottom: 20px;"><i class="fas fa-envelope"></i> Email</h3>
+                    <p>info@darulhuda.ac.in<br>alwahda@darulhuda.ac.in</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Admin Dashboard -->
+        <section id="admin" class="section">
+            <div class="section-header">
+                <h2>Admin Dashboard</h2>
+                <p>Manage website content</p>
+            </div>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon" style="color: var(--primary-color);"><i class="fas fa-images"></i></div>
+                    <h3>Gallery</h3>
+                    <p>Add photos and manage gallery.</p>
+                    <button class="btn btn-primary" onclick="showSection('gallery')">Manage Gallery</button>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="color: var(--accent-color);"><i class="fas fa-clipboard-list"></i></div>
+                    <h3>Reports</h3>
+                    <p>Add and view program reports.</p>
+                    <button class="btn btn-primary" onclick="showSection('reports')">Manage Reports</button>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="color: var(--success-color);"><i class="fas fa-trophy"></i></div>
+                    <h3>Results</h3>
+                    <p>Update competition results.</p>
+                    <button class="btn btn-primary" onclick="showSection('awards')">Manage Results</button>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon" style="color: var(--danger-color);"><i class="fas fa-file-invoice-dollar"></i></div>
+                    <h3>Library Fines</h3>
+                    <p>Manage student fines and payments.</p>
+                    <button class="btn btn-primary" onclick="openFineManager()">Manage Fines</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile" class="section">
+            <div class="section-header">
+                <h2>Student Profile</h2>
+            </div>
+            <div class="profile-layout">
+                <div class="profile-sidebar">
+                    <img id="pPhoto" src="" alt="Profile" class="profile-avatar-lg">
+                    <h3 id="pName" style="color: var(--primary-color);">Student Name</h3>
+                    <p id="pAdm" style="color: var(--text-secondary); margin-bottom: 20px;">Adm No</p>
+                    <div id="pFineBadge" class="member-fine" style="display: inline-block;">No Fine</div>
+                </div>
+                <div class="profile-content">
+                    <div style="margin-bottom: 20px;">
+                        <h4 style="margin-bottom: 10px; border-bottom: 2px solid var(--accent-color); display: inline-block;">Personal Information</h4>
+                        <div class="info-row"><span class="info-label"><i class="fas fa-user"></i> Name</span><span class="info-val" id="pNameFull">--</span></div>
+                        <div class="info-row"><span class="info-label"><i class="fas fa-id-card"></i> Admission No</span><span class="info-val" id="pAdmFull">--</span></div>
+                        <div class="info-row"><span class="info-label"><i class="fas fa-phone"></i> Mobile</span><span class="info-val" id="pMobile">--</span></div>
+                        <div class="info-row"><span class="info-label"><i class="fas fa-birthday-cake"></i> DOB</span><span class="info-val" id="pDob">--</span></div>
+                        <div class="info-row"><span class="info-label"><i class="fas fa-university"></i> Studying</span><span class="info-val" id="pStudying">--</span></div>
+                        <div class="info-row"><span class="info-label"><i class="fas fa-book"></i> Library Fine</span><span class="info-val" id="pFineAmount" style="font-weight: bold;">₹0</span></div>
+                    </div>
+
+                    <div id="adminActionsProfile" style="display: none; padding-top: 20px; border-top: 1px solid #eee;">
+                        <h4 style="margin-bottom: 15px; color: var(--danger-color);">Admin Actions</h4>
+                        <button class="btn btn-danger" onclick="openAddFineToMember()">Add Fine</button>
+                        <button class="btn btn-success" onclick="clearMemberFine()">Clear Fine</button>
+                        <button class="btn btn-outline" style="border-color: #aaa; color: #333;" onclick="showSection('members')">Back to List</button>
+                    </div>
+                    <div id="studentActionsProfile" style="display: none; padding-top: 20px; border-top: 1px solid #eee;">
+                        <button class="btn btn-outline" style="border-color: #aaa; color: #333;" onclick="showSection('home')">Back to Home</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-grid">
+            <div class="footer">
+                <h3>Al Wahda Mates</h3>
+                <p>Darul Huda Islamic University</p>
+                <div style="margin-top: 15px; display: flex; gap: 10px;">
+                    <a href="#"><i class="fab fa-facebook-f"></i></a>
+                    <a href="#"><i class="fab fa-instagram"></i></a>
+                    <a href="#"><i class="fab fa-twitter"></i></a>
+                </div>
+            </div>
+            <div class="footer">
+                <h3>Quick Links</h3>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showSection('about')">About Us</a></li>
+                    <li><a href="#" onclick="showSection('reports')">Reports</a></li>
+                    <li><a href="#" onclick="showSection('awards')">Results</a></li>
+                </ul>
+            </div>
+            <div class="footer">
+                <h3>Wings</h3>
+                <ul class="footer-links">
+                    <li><a href="#" onclick="showSection('reports'); filterReports('english')">English</a></li>
+                    <li><a href="#" onclick="showSection('reports'); filterReports('arabic')">Arabic</a></li>
+                    <li><a href="#" onclick="showSection('reports'); filterReports('acadamic')">Academic</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="copyright">
+            © 2023 Al Wahda Mates Batch Union. All rights reserved.
+        </div>
+    </footer>
+
+    <!-- Toast Container -->
+    <div id="toastContainer" class="toast-container"></div>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Login</h3>
+                <button class="close-modal" onclick="closeModal('loginModal')">×</button>
+            </div>
+            <form id="loginForm">
+                <div class="form-group">
+                    <label>Username (Name)</label>
+                    <input type="text" id="loginUser" required="" placeholder="Md Azmat Ansari">
+                </div>
+                <div class="form-group">
+                    <label>Password (Admission No)</label>
+                    <input type="password" id="loginPass" required="" placeholder="U1560">
+                </div>
+                <div class="modal-actions">
+                    <button type="button" class="btn btn-outline" onclick="closeModal('loginModal')">Cancel</button>
+                    <button type="button" class="btn btn-primary" onclick="handleLogin()">Login</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Add Fine Modal -->
+    <div id="addFineModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Library Fine</h3>
+                <button class="close-modal" onclick="closeModal('addFineModal')">×</button>
+            </div>
+            <div class="form-group">
+                <label>Amount (₹)</label>
+                <input type="number" id="fineAmount" min="1">
+            </div>
+            <div class="form-group">
+                <label>Reason</label>
+                <select id="fineReason">
+                    <option value="Late Return">Late Return</option>
+                    <option value="Damage">Book Damage</option>
+                    <option value="Lost">Lost Book</option>
+                    <option value="Other">Other</option>
+                </select>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="closeModal('addFineModal')">Cancel</button>
+                <button type="button" class="btn btn-danger" onclick="submitFine()">Add Fine</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Gallery Modal (NEW) -->
+    <div id="galleryModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add to Gallery</h3>
+                <button class="close-modal" onclick="closeModal('galleryModal')">×</button>
+            </div>
+            <div class="form-group">
+                <label>Image URL</label>
+                <input type="url" id="galleryUrl" placeholder="">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="closeModal('galleryModal')">Cancel</button>
+                <button type="button" class="btn btn-success" onclick="submitGallery()">Add Photo</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Report Modal -->
+    <div id="reportModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Report</h3>
+                <button class="close-modal" onclick="closeModal('reportModal')">×</button>
+            </div>
+            <div class="form-group">
+                <label>Program Name</label>
+                <input type="text" id="repName">
+            </div>
+            <div class="form-group">
+                <label>Wing</label>
+                <select id="repWing">
+                    <option value="english">English</option>
+                    <option value="arabic">Arabic</option>
+                    <option value="acadamic">Academic</option>
+                    <option value="library">Library</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Date</label>
+                <input type="date" id="repDate">
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="closeModal('reportModal')">Cancel</button>
+                <button type="button" class="btn btn-success" onclick="submitReport()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Result Modal -->
+    <div id="resultModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Add Result</h3>
+                <button class="close-modal" onclick="closeModal('resultModal')">×</button>
+            </div>
+            <div class="form-group">
+                <label>Program Name</label>
+                <input type="text" id="resName">
+            </div>
+            <div class="form-group">
+                <label>Wing</label>
+                <select id="resWing">
+                    <option value="english">English</option>
+                    <option value="arabic">Arabic</option>
+                    <option value="acadamic">Academic</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>Winners (1st, 2nd, 3rd)</label>
+                <div style="display: grid; gap: 5px;">
+                    <input type="text" id="resW1" placeholder="First Place">
+                    <input type="text" id="resW2" placeholder="Second Place">
+                    <input type="text" id="resW3" placeholder="Third Place">
+                </div>
+            </div>
+            <div class="modal-actions">
+                <button type="button" class="btn btn-outline" onclick="closeModal('resultModal')">Cancel</button>
+                <button type="button" class="btn btn-success" onclick="submitResult()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // --- UPDATED DATA ---
+        const members = [
+            { name: "Md Azmat Ansari", username: "Md Azmat Ansari", password: "U1560", admissionNo: "U1560", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Md+Azmat&background=random" },
+            { name: "Aminul Huq", username: "Aminul Huq", password: "U1561", admissionNo: "U1561", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Aminul&background=random" },
+            { name: "Mishbaul haq", username: "Mishbaul haq", password: "U1562", admissionNo: "U1562", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Mishbaul&background=random" },
+            { name: "ANAS MAHBOOB", username: "ANAS MAHBOOB", password: "U1563", admissionNo: "U1563", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=ANAS&background=random" },
+            { name: "Mohammad zilan Raza multani", username: "Mohammad zilan Raza multani", password: "U1564", admissionNo: "U1564", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Mohammad&background=random" },
+            { name: "Md Chand Babu", username: "Md Chand Babu", password: "U1565", admissionNo: "U1565", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Chand&background=random" },
+            { name: "Shahadat Babu", username: "Shahadat Babu", password: "U1566", admissionNo: "U1566", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Shahadat&background=random" },
+            { name: "Faizan", username: "Faizan", password: "U1567", admissionNo: "U1567", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Faizan&background=random" },
+            { name: "AAMIR AZIZ", username: "AAMIR AZIZ", password: "U1568", admissionNo: "U1568", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=AAMIR&background=random" },
+            { name: "MD FURQUAN", username: "MD FURQUAN", password: "U1569", admissionNo: "U1569", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=FURQUAN&background=random" },
+            { name: "Mohammed Faheem Pathan", username: "Mohammed Faheem Pathan", password: "U1570", admissionNo: "U1570", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Faheem&background=random" },
+            { name: "MD WASIULLAH", username: "MD WASIULLAH", password: "U1571", admissionNo: "U1571", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=WASIULLAH&background=random" },
+            { name: "Mo Rehan Raza", username: "Mo Rehan Raza", password: "U1572", admissionNo: "U1572", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Rehan&background=random" },
+            { name: "Mohd Asad", username: "Mohd Asad", password: "U1573", admissionNo: "U1573", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Asad&background=random" },
+            { name: "Abu Hamza", username: "Abu Hamza", password: "U1574", admissionNo: "U1574", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Hamza&background=random" },
+            { name: "MOHAMMED AZHAN", username: "MOHAMMED AZHAN", password: "U1575", admissionNo: "U1575", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=AZHAN&background=random" },
+            { name: "Mohd Afjal", username: "Mohd Afjal", password: "U1576", admissionNo: "U1576", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Afjal&background=random" },
+            { name: "ZAINI DAHLAN", username: "ZAINI DAHLAN", password: "U1577", admissionNo: "U1577", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=ZAINI&background=random" },
+            { name: "Md siptan raja", username: "Md siptan raja", password: "U1578", admissionNo: "U1578", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=siptan&background=random" },
+            { name: "Mohammad Farhan", username: "Mohammad Farhan", password: "U1579", admissionNo: "U1579", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Farhan&background=random" },
+            { name: "mohammad azam qadri", username: "mohammad azam qadri", password: "U1580", admissionNo: "U1580", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=azam&background=random" },
+            { name: "Mo. Ahamad", username: "Mo. Ahamad", password: "U1581", admissionNo: "U1581", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Ahamad&background=random" },
+            { name: "Aawesh Raza", username: "Aawesh Raza", password: "U1582", admissionNo: "U1582", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Aawesh&background=random" },
+            { name: "mohammad rumaiz qasim", username: "mohammad rumaiz qasim", password: "U1583", admissionNo: "U1583", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=rumaiz&background=random" },
+            { name: "Faizane Mustafa", username: "Faizane Mustafa", password: "U1584", admissionNo: "U1584", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Faizane&background=random" },
+            { name: "ANIS RAJA", username: "ANIS RAJA", password: "U1585", admissionNo: "U1585", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=ANIS&background=random" },
+            { name: "Ariz hamza", username: "Ariz hamza", password: "U1586", admissionNo: "U1586", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Ariz&background=random" },
+            { name: "Mohd Mohiuddin", username: "Mohd Mohiuddin", password: "U1587", admissionNo: "U1587", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Mohiuddin&background=random" },
+            { name: "Mohammad Rehan", username: "Mohammad Rehan", password: "U1588", admissionNo: "U1588", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Rehan&background=random" },
+            { name: "Md rehan raja mansuri", username: "Md rehan raja mansuri", password: "U1589", admissionNo: "U1589", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Rehan&background=random" },
+            { name: "Affan Reza", username: "Affan Reza", password: "U1590", admissionNo: "U1590", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Affan&background=random" },
+            { name: "Ashwad Ansari", username: "Ashwad Ansari", password: "U1591", admissionNo: "U1591", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Ashwad&background=random" },
+            { name: "ZEYAD ALAM", username: "ZEYAD ALAM", password: "U1592", admissionNo: "U1592", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=ZEYAD&background=random" },
+            { name: "Siftanin Rza", username: "Siftanin Rza", password: "U1593", admissionNo: "U1593", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Siftanin&background=random" },
+            { name: "mohammad jaiyadur rabbani", username: "mohammad jaiyadur rabbani", password: "U1594", admissionNo: "U1594", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=jaiyadur&background=random" },
+            { name: "MUHAMMED NIHAL ALI", username: "MUHAMMED NIHAL ALI", password: "U1595", admissionNo: "U1595", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=NIHAL&background=random" },
+            { name: "Muhammed Junais", username: "Muhammed Junais", password: "U1596", admissionNo: "U1596", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Junais&background=random" },
+            { name: "Tayal Tufail", username: "Tayal Tufail", password: "U1597", admissionNo: "U1597", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Tayal&background=random" },
+            { name: "Mohammad Waqarul Qadri", username: "Mohammad Waqarul Qadri", password: "U1598", admissionNo: "U1598", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Waqarul&background=random" },
+            { name: "Tatheer", username: "Tatheer", password: "U1599", admissionNo: "U1599", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Tatheer&background=random" },
+            { name: "Anas Khan", username: "Anas Khan", password: "U1600", admissionNo: "U1600", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Anas&background=random" },
+            { name: "AAZAR ALI", username: "AAZAR ALI", password: "U1601", admissionNo: "U1601", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=AAZAR&background=random" },
+            { name: "Fidaul mustafa", username: "Fidaul mustafa", password: "U1602", admissionNo: "U1602", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Fidaul&background=random" },
+            { name: "Md Asif Raza", username: "Md Asif Raza", password: "U1603", admissionNo: "U1603", studying: "Darul Huda Islamic University", libraryFine: 0, photo: "https://ui-avatars.com/api/?name=Asif&background=random" },
+           
+            // --- NEW SUPER ADMIN ADDED HERE ---
+            {
+                name: "Super Administrator",
+                username: "SuperAdmin",
+                password: "super@alhikma",
+                admissionNo: "SUPER001",
+                studying: "Darul Huda Islamic University",
+                libraryFine: 0,
+                photo: "https://ui-avatars.com/api/?name=Super+Admin&background=random",
+                isAdmin: true
+            },
+
+            // --- STANDARD SYSTEM ADMIN ---
+            {
+                name: "System Administrator",
+                username: "Admin",
+                password: "admin@alhikma",
+                photo: "https://i.ibb.co/KxJcRghK/unnamed.png",
+                admissionNo: "ADMIN",
+                rank: "Administrator",
+                studying: "Darul Huda Islamic University",
+                libraryFine: 0,
+                isAdmin: true
+            }
+        ];
+
+        let gallery = [
+            { src: " https://i.ibb.co/ks2fbHNh/images.jpg" },
+            { src: "" },
+            { src: "" },
+            { src: "" }
+        ];
+
+        let reports = [
+            { wing: 'english', name: 'Speech Contest', date: '2023-06-01', part: 14 },
+            { wing: 'english', name: 'Debate', date: '2023-06-05', part: 20 },
+            { wing: 'arabic', name: 'Quran Recitation', date: '2023-05-20', part: 30 },
+            { wing: 'acadamic', name: 'Science Quiz', date: '2023-05-25', part: 15 },
+            { wing: 'library', name: 'Book Review', date: '2023-06-10', part: 12 }
+        ];
+
+        let results = [
+            { wing: 'english', name: 'Speech Contest', winners: ['Sameeh', 'Rayyan.ek', 'Ameen'] },
+            { wing: 'english', name: 'Spelling Bee', winners: ['Muzammil', 'Zahran', 'Ameen'] },
+            { wing: 'arabic', name: 'Quran Recitation', winners: ['Abdullah.vs', 'Muzammil.na', 'Basith.pp'] },
+            { wing: 'acadamic', name: 'Science Quiz', winners: ['Shanil', 'Afnan', 'Masood'] }
+        ];
+
+        let currentUser = null;
+        let currentMemberView = null;
+        let currentFilterWing = 'all'; // Track current filter
+        let currentFilterWingRes = 'all'; // Track current results filter
+
+        // --- CORE NAVIGATION ---
+        function showSection(id) {
+            document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+            document.getElementById(id).classList.add('active');
+            document.querySelectorAll('nav a').forEach(a => a.classList.remove('active'));
+           
+            const navLink = Array.from(document.querySelectorAll('nav a')).find(a => a.getAttribute('onclick').includes(id));
+            if(navLink) navLink.classList.add('active');
+            window.scrollTo(0,0);
+        }
+
+        function openModal(id) { document.getElementById(id).classList.add('open'); }
+        function closeModal(id) { document.getElementById(id).classList.remove('open'); }
+
+        // --- AUTHENTICATION ---
+        function openLoginModal() { openModal('loginModal'); }
+
+        function handleLogin() {
+            const u = document.getElementById('loginUser').value;
+            const p = document.getElementById('loginPass').value;
+           
+            const user = members.find(m => m.username === u && m.password === p);
+            if (user) {
+                currentUser = user;
+                closeModal('loginModal');
+                updateAuthUI();
+                showToast(`Welcome back, ${user.name}!`, 'success');
+                if (user.isAdmin) {
+                    showSection('admin');
+                } else {
+                    showSection('profile');
+                    loadProfile(user);
+                }
+            } else {
+                showToast('Invalid credentials', 'error');
+            }
+        }
+
+        function logout() {
+            currentUser = null;
+            currentMemberView = null;
+            updateAuthUI();
+            showSection('home');
+            showToast('Logged out successfully', 'info');
+        }
+
+        function updateAuthUI() {
+            if (currentUser && currentUser.isAdmin) {
+                document.getElementById('loginBtn').style.display = 'none';
+                document.getElementById('logoutBtn').style.display = 'inline-block';
+                document.getElementById('adminDashBtn').style.display = 'inline-block';
+               
+                // Show Admin Add Buttons
+                document.getElementById('addReportBtn').style.display = 'inline-block';
+                document.getElementById('addResultBtn').style.display = 'inline-block';
+                document.getElementById('addGalleryBtn').style.display = 'inline-block';
+            } else {
+                document.getElementById('loginBtn').style.display = 'inline-block';
+                document.getElementById('logoutBtn').style.display = 'none';
+                document.getElementById('adminDashBtn').style.display = 'none';
+               
+                // Hide Admin Add Buttons
+                document.getElementById('addReportBtn').style.display = 'none';
+                document.getElementById('addResultBtn').style.display = 'none';
+                document.getElementById('addGalleryBtn').style.display = 'none';
+            }
+        }
+
+        // --- GALLERY LOGIC (WITH DELETE) ---
+        function renderGallery() {
+            const container = document.getElementById('galleryGrid');
+            container.innerHTML = '';
+            gallery.forEach((img, index) => {
+                const el = document.createElement('div');
+                el.className = 'gallery-item';
+                el.innerHTML = `
+                    <img src="${img.src}" alt="Gallery Image">
+                    <div class="gallery-overlay"><i class="fas fa-search-plus"></i></div>
+                    ${currentUser && currentUser.isAdmin ? `<div class="gallery-delete-btn" onclick="deleteGalleryItem(${index})"><i class="fas fa-trash-alt"></i></div>` : ''}
+                `;
+                container.appendChild(el);
+            });
+        }
+
+        function deleteGalleryItem(index) {
+            if(confirm("Are you sure you want to delete this photo?")) {
+                gallery.splice(index, 1);
+                renderGallery();
+                showToast("Photo deleted", "success");
+            }
+        }
+
+        function submitGallery() {
+            const url = document.getElementById('galleryUrl').value;
+            if(!url) { showToast("Please enter an image URL", "error"); return; }
+            gallery.push({ src: url });
+            renderGallery();
+            closeModal('galleryModal');
+            showToast("Image added to gallery", "success");
+        }
+
+        function openGalleryModal() { openModal('galleryModal'); }
+
+        // --- MEMBERS LOGIC (SHOW ALL) ---
+        function renderMembers() {
+            const container = document.getElementById('membersGrid');
+            container.innerHTML = '';
+            const search = document.getElementById('memberSearch').value.toLowerCase();
+           
+            const list = members.filter(m => !m.isAdmin);
+           
+            // SHOW ALL
+            const partList = list;
+
+            if(partList.length === 0) {
+                container.innerHTML = '<div style="padding:20px; text-align:center; color:#777;">No members found.</div>';
+                return;
+            }
+
+            partList.forEach(m => {
+                if (m.name.toLowerCase().includes(search) || m.admissionNo.toLowerCase().includes(search)) {
+                    const el = document.createElement('div');
+                    el.className = 'member-row';
+                    el.onclick = () => viewMemberProfile(m.username);
+                   
+                    el.innerHTML = `
+                        <span class="member-sirno">${m.admissionNo}</span>
+                        <span class="member-name-text">${m.name}</span>
+                    `;
+                    container.appendChild(el);
+                }
+            });
+        }
+
+        function searchMembers() { renderMembers(); }
+
+        function viewMemberProfile(username) {
+            const m = members.find(mem => mem.username === username);
+            if (!m) return;
+           
+            if (!currentUser) {
+                showToast("Please login to view profiles", "warning");
+                openLoginModal();
+                return;
+            }
+           
+            currentMemberView = m;
+            loadProfile(m);
+            showSection('profile');
+        }
+
+        function loadProfile(m) {
+            document.getElementById('pPhoto').src = m.photo;
+            document.getElementById('pName').innerText = m.name;
+            document.getElementById('pAdm').innerText = m.admissionNo;
+           
+            document.getElementById('pNameFull').innerText = m.name;
+            document.getElementById('pAdmFull').innerText = m.admissionNo;
+            document.getElementById('pMobile').innerText = m.mobile || 'N/A';
+            document.getElementById('pDob').innerText = m.dateOfBirth || 'N/A';
+            document.getElementById('pStudying').innerText = m.studying || 'N/A';
+           
+            const fine = m.libraryFine || 0;
+            const fineEl = document.getElementById('pFineAmount');
+            fineEl.innerText = `₹${fine}`;
+            fineEl.style.color = fine > 0 ? 'var(--danger-color)' : 'var(--success-color)';
+           
+            const badge = document.getElementById('pFineBadge');
+            badge.innerText = fine > 0 ? `Pending Fine: ₹${fine}` : 'No Pending Fines';
+            badge.style.background = fine > 0 ? '#ffebee' : '#e8f5e9';
+            badge.style.color = fine > 0 ? 'var(--danger-color)' : 'var(--success-color)';
+
+            const isAdminUser = currentUser && currentUser.isAdmin;
+            document.getElementById('adminActionsProfile').style.display = isAdminUser ? 'block' : 'none';
+            document.getElementById('studentActionsProfile').style.display = isAdminUser ? 'none' : 'block';
+        }
+
+        // --- FINE MANAGEMENT ---
+        function openAddFineToMember() {
+            if(!currentMemberView) return;
+            document.getElementById('fineAmount').value = '';
+            openModal('addFineModal');
+        }
+
+        function submitFine() {
+            const amt = parseInt(document.getElementById('fineAmount').value);
+            const reason = document.getElementById('fineReason').value;
+           
+            if (!amt || amt <= 0) { showToast('Invalid amount', 'error'); return; }
+           
+            if (currentMemberView) {
+                currentMemberView.libraryFine = (currentMemberView.libraryFine || 0) + amt;
+                loadProfile(currentMemberView);
+                renderMembers();
+                closeModal('addFineModal');
+                showToast(`Fine added: ₹${amt}`, 'success');
+            }
+        }
+
+        function clearMemberFine() {
+            if(!currentMemberView) return;
+            if(confirm("Are you sure you want to clear all fines for this student?")) {
+                currentMemberView.libraryFine = 0;
+                loadProfile(currentMemberView);
+                renderMembers();
+                showToast('Fines cleared', 'success');
+            }
+        }
+
+        function openFineManager() {
+            showToast('Go to Members list to manage individual fines.', 'info');
+            showSection('members');
+        }
+
+        // --- REPORTS (WITH DELETE) ---
+        function filterReports(wing) {
+            document.querySelectorAll('#reports .filter-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            currentFilterWing = wing; // Save state
+
+            const container = document.getElementById('reportsTableContainer');
+            // We need to get full list indices for deleting, so we iterate full reports list
+            const filtered = wing === 'all' ? reports : reports.filter(r => r.wing === wing);
+           
+            if (filtered.length === 0) {
+                container.innerHTML = '<p style="text-align:center; padding:20px; color:#777;">No reports found.</p>';
+                return;
+            }
+
+            let html = `<table class="report-table">
+                <thead><tr><th>Program</th><th>Wing</th><th>Date</th><th>Participants</th><th>Actions</th></tr></thead><tbody>`;
+           
+            filtered.forEach((r, index) => {
+                html += `<tr>
+                    <td>${r.name}</td>
+                    <td style="text-transform:capitalize">${r.wing}</td>
+                    <td>${r.date}</td>
+                    <td>${r.part}</td>
+                    <td>
+                        ${currentUser && currentUser.isAdmin ? `<button class="btn btn-sm btn-danger" onclick="deleteReportItem(${index})"><i class="fas fa-trash"></i> Delete</button>` : ''}
+                    </td>
+                </tr>`;
+            });
+            html += '</tbody></table>';
+            container.innerHTML = html;
+        }
+
+        function deleteReportItem(index) {
+            if(confirm("Are you sure you want to delete this report?")) {
+                // Find the item in the filtered list, then find its index in the master list
+                const filtered = currentFilterWing === 'all' ? reports : reports.filter(r => r.wing === currentFilterWing);
+                const itemToDelete = filtered[index];
+                const masterIndex = reports.indexOf(itemToDelete);
+               
+                if (masterIndex > -1) {
+                    reports.splice(masterIndex, 1);
+                    // Re-render current filter to maintain consistency
+                    filterReports(currentFilterWing);
+                    showToast("Report deleted", "success");
+                }
+            }
+        }
+
+        function submitReport() {
+            const name = document.getElementById('repName').value;
+            const wing = document.getElementById('repWing').value;
+            const date = document.getElementById('repDate').value;
+            reports.push({ wing, name, date, part: 10 });
+            closeModal('reportModal');
+            filterReports(currentFilterWing); // Maintain filter
+            showToast('Report added successfully', 'success');
+        }
+
+        function openAddReportModal() { openModal('reportModal'); }
+
+        // --- RESULTS (WITH DELETE) ---
+        function filterResults(wing) {
+            document.querySelectorAll('#awards .filter-btn').forEach(b => b.classList.remove('active'));
+            event.target.classList.add('active');
+            currentFilterWingRes = wing; // Save state
+
+            const container = document.getElementById('resultsContainer');
+            const filtered = wing === 'all' ? results : results.filter(r => r.wing === wing);
+
+            if (filtered.length === 0) {
+                container.innerHTML = '<p style="text-align:center; grid-column: 1/-1;">No results found.</p>';
+                return;
+            }
+
+            container.innerHTML = '';
+            filtered.forEach((r, index) => {
+                const el = document.createElement('div');
+                el.className = 'result-card';
+                let wHtml = '';
+                r.winners.forEach((w, i) => {
+                    wHtml += `<div class="winner-item">
+                        <span class="rank-badge"><i class="fas fa-medal"></i> ${i+1}</span>
+                        <span>${w}</span>
+                    </div>`;
+                });
+
+                el.innerHTML = `
+                    <div class="result-header">
+                        <h3>${r.name}</h3>
+                        <span style="font-size:0.8rem; background:var(--primary-color); color:white; padding:2px 8px; border-radius:4px; text-transform:capitalize;">${r.wing}</span>
+                        ${currentUser && currentUser.isAdmin ? `<button class="btn btn-sm btn-danger" onclick="deleteResultItem(${index})"><i class="fas fa-trash"></i></button>` : ''}
+                    </div>
+                    <div class="winner-list">${wHtml}</div>
+                `;
+                container.appendChild(el);
+            });
+        }
+
+        function deleteResultItem(index) {
+             if(confirm("Are you sure you want to delete this result?")) {
+                // Similar logic to reports: find object in filtered, then find index in master
+                const filtered = currentFilterWingRes === 'all' ? results : results.filter(r => r.wing === currentFilterWingRes);
+                const itemToDelete = filtered[index];
+                const masterIndex = results.indexOf(itemToDelete);
+
+                if(masterIndex > -1) {
+                    results.splice(masterIndex, 1);
+                    filterResults(currentFilterWingRes);
+                    showToast("Result deleted", "success");
+                }
+             }
+        }
+
+        function submitResult() {
+            const name = document.getElementById('resName').value;
+            const wing = document.getElementById('resWing').value;
+            const w1 = document.getElementById('resW1').value;
+            const w2 = document.getElementById('resW2').value;
+            const w3 = document.getElementById('resW3').value;
+           
+            if(name && w1 && w2 && w3) {
+                results.push({ wing, name, winners: [w1, w2, w3] });
+                closeModal('resultModal');
+                filterResults(currentFilterWingRes);
+                showToast('Result added', 'success');
+            } else {
+                showToast('Please fill all fields', 'error');
+            }
+        }
+
+        function openAddResultModal() { openModal('resultModal'); }
+
+        // --- UTILS ---
+        function showToast(msg, type = 'info') {
+            const container = document.getElementById('toastContainer');
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+           
+            let icon = 'info-circle';
+            if(type === 'success') icon = 'check-circle';
+            if(type === 'error') icon = 'exclamation-circle';
+            if(type === 'warning') icon = 'exclamation-triangle';
+
+            toast.innerHTML = `<i class="fas fa-${icon}"></i> <span>${msg}</span>`;
+            container.appendChild(toast);
+           
+            setTimeout(() => {
+                toast.style.animation = 'slideInRight 0.3s reverse forwards';
+                setTimeout(() => toast.remove(), 300);
+            }, 3000);
+        }
+
+        // --- INITIALIZATION ---
+        document.addEventListener('DOMContentLoaded', () => {
+            renderGallery(); // Initialize Gallery
+            filterReports('all');
+            filterResults('all');
+            renderMembers();
+            updateAuthUI();
+        });
+
+    </script>
+
+
+<script></script></body></html>
